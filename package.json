@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-bases-lock",
-	"version": "1.0.8",
+	"version": "1.0.9",
 	"description": "Lock a Bases view to hide its toolbar and disable header interactions — keep embedded Bases read-only and protect them from accidental edits or sorting changes.",
 	"main": "main.js",
 	"scripts": {

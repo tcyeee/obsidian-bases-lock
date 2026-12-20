@@ -1,82 +1,51 @@
 # Bases Lock
 
-![banner](./assets/banner.png)
+Keep your reading list in order as you browse your Obsidian notes. In **Reading view**, select **Lock** to hide an embedded base’s toolbar. A stray click on a column header can no longer reshuffle your list.
 
-<div align="center">
-	<img src="https://img.shields.io/badge/📩-tcyeee@outlook.com-red">
-	<!-- last commit -->
-	<img src="https://img.shields.io/github/last-commit/tcyeee/obsidian-bases-lock">
-	<!-- release -->
-	<img src="https://img.shields.io/github/v/release/tcyeee/obsidian-bases-lock">
-	<!-- license -->
-	<img src="https://img.shields.io/github/license/tcyeee/obsidian-bases-lock">
-	<!-- stars -->
-	<img src="https://img.shields.io/github/stars/tcyeee/obsidian-bases-lock">
-</div>
+![Desktop illustration showing the reading list before and after locking. The toolbar disappears, the rows stay in order, and hovering reveals Locked above the table to restore the toolbar.](./assets/bases-lock-en.png)
 
-<div align="center">English ｜ <a href="./i18n/README.zh.md">中文</a></div>
+![Screen recording showing how to select Lock to hide the toolbar, then hover and select Locked to restore it.](./assets/1.gif)
 
-<br><br>
+[简体中文](./i18n/README.zh.md) · [Install Bases Lock](https://community.obsidian.md/plugins/bases-lock)
 
-**Bases Lock** is a small Obsidian plugin that lets you **hide the Bases toolbar and disable header interaction** on demand, keeping the view clean and preventing accidental changes.
+## Install
 
-**Note:** The plugin only works in **Reading view**, and runs on desktop and mobile.
+1. In Obsidian 1.9.0 or later, open **Settings → Core plugins** and enable **Bases**.
+2. Go to **Settings → Community plugins → Browse** and search for **Bases Lock**.
+3. Select **Install**, then **Enable**.
 
-![demo](./assets/1.gif)
+For a manual install, download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/tcyeee/obsidian-bases-lock/releases/latest). Put all three in `.obsidian/plugins/bases-lock/` inside your vault, restart Obsidian and enable **Bases Lock** under **Community plugins**.
 
-## ⭐ Usage
+## Lock your first table
 
-1. Open a note in **Reading view** that embeds a Base.
-2. Click the **Lock** button in the Base's toolbar to lock it. The toolbar then disappears.
-3. To unlock, hover your mouse over the locked Base — a **lock** button appears just above its top-right corner. Click it.
+1. Open a note with an embedded base. Starting with an empty note? Open the **Command palette** and run **Bases: Insert new base**.
+2. Switch the **note** to **Reading view**. Look for **Lock** at the right end of the embedded toolbar. In a narrow pane, look for an open padlock.
+3. Select **Lock**. The toolbar disappears. You can still see the column names, but clicking them no longer changes the sort order.
 
-That's it — while locked:
+To bring the toolbar and header controls back, **hover over the table** and select **Locked** just above its top-right corner. **On mobile**, tap the closed padlock there. It stays visible while locked.
 
-- The Bases toolbar is hidden
-- Header (column) interaction is disabled
-- Only the `.base` embed in the current document is affected — other notes are never scanned or modified
+**Can’t find the button?** Switch to Reading view in the note that contains the embed. The button won’t appear in the editor or in a standalone `.base` file. For a file embed, use a link ending in `.base` such as `![[Books.base]]`. Links to a specific view such as `![[Books.base#Table]]` are unsupported.
 
-## ⬇️ Installation
+## What the lock changes
 
-1. Open Obsidian and go to **Settings → Community plugins**
-2. Select **Browse** and search for **"Bases lock"**
-3. Click **Install**, then enable the plugin
-4. Make sure the official **Bases** core plugin is also enabled
+**This is a safeguard against stray clicks.** It doesn’t change permissions or make cells, notes or the underlying `.base` file read-only.
 
-Or install it directly here: [Install from Community Plugins](https://community.obsidian.md/plugins/bases-lock)
+Each toggle writes a marker to the **Markdown note containing the embed**. That’s how the lock survives reopening. The plugin leaves the `.base` file alone and doesn’t scan your vault. If note A displays note B and the table is in B, the marker goes in B.
 
-## ❓ How it works
+### File embeds
 
-When you click the lock button, the plugin rewrites how the Base is embedded in your Markdown, so the locked/unlocked state is saved with the note.
+The link keeps its format. Locking adds `|x` and unlocking leaves `|o`. If the link has no display name, the plugin uses the file name without its extension.
 
-For example, `src/a.base` embedded as any of the following:
+| Original embed | Locked | Unlocked again |
+| --- | --- | --- |
+| `![[Books.base]]` | `![[Books.base\|Books\|x]]` | `![[Books.base\|Books\|o]]` |
+| `![List](Books.base)` | `![List\|x](Books.base)` | `![List\|o](Books.base)` |
 
-- `![[src/a.base]]`
-- `![My Base](src/a.base)`
-- `![My Base|o](src/a.base)`
+If you embed the same path more than once in a note, those copies share a lock state. Only the first matching link is rewritten, with Markdown links taking precedence over wiki links. Use separate notes if you need independent locks for the same file.
 
-...becomes this when **locked**:
+### Inline bases
 
-```markdown
-![My Base|x](src/a.base)
-```
-
-(If there was no display name, the file name is used automatically — e.g. `![[src/a.base]]` → `![a|x](src/a.base)`.)
-
-Clicking again to **unlock** changes it to:
-
-```markdown
-![My Base|o](src/a.base)
-```
-
-In short:
-
-- `|x` → toolbar hidden, header interaction disabled, button shows **locked**
-- `|o` → toolbar and header interaction restored, button shows **unlocked**
-
-### Inline `base` code blocks
-
-Bases can also be written directly as a code block inside a note:
+You can also paste this block into a note and switch to Reading view to try the lock without creating a separate file.
 
 ````markdown
 ```base
@@ -85,14 +54,6 @@ views:
 ```
 ````
 
-This is supported too. Locking it appends an `x` flag right after the fence's language token:
+Locking changes the opening line to `` ```base x ``. Unlocking removes the `x`. Each block has its own lock, even alongside file embeds.
 
-````markdown
-```base x
-views:
-  - type: table
-```
-````
-
-Unlocking removes the flag again. Each code block is toggled independently, so a note can freely mix multiple `.base` embeds and inline `base` code blocks.
-
+[License](./LICENSE) · [Contact](mailto:tcyeee@outlook.com)

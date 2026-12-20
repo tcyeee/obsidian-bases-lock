@@ -1,3 +1,13 @@
+## Version 1.0.9
+
+- Added illustrated instructions in English and Chinese for locking embedded Bases and restoring the toolbar on desktop and mobile
+- Updated the plugin description and package keywords. Plugin behavior is unchanged
+
+- 更新中英文图文指南，说明如何锁定嵌入的 Bases，以及如何在桌面端和移动端恢复工具栏
+- 更新插件描述和软件包关键词，插件功能不变
+
+---
+
 ## Version 1.0.8
 
 - Enabled mobile support, and on mobile the unlock button stays visible while locked and shows only its icon

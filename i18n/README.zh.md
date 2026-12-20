@@ -4,7 +4,9 @@
 
 ![桌面端效果示意图。同一份阅读清单锁定后，工具栏消失，书目顺序不变。鼠标悬停时，点击表格右上方的 Locked 可恢复工具栏。](../assets/bases-lock-zh.png)
 
-[English](../README.md) · [安装 Bases Lock](https://community.obsidian.md/plugins/bases-lock) · [查看操作动图](../assets/1.gif)
+![操作录屏：点击 Lock 隐藏工具栏，再悬停并点击 Locked 恢复工具栏。](../assets/1.gif)
+
+[English](../README.md) · [安装 Bases Lock](https://community.obsidian.md/plugins/bases-lock)
 
 ## 安装
 

@@ -4,7 +4,9 @@ Keep your reading list in order as you browse your Obsidian notes. In **Reading 
 
 ![Desktop illustration showing the reading list before and after locking. The toolbar disappears, the rows stay in order, and hovering reveals Locked above the table to restore the toolbar.](./assets/bases-lock-en.png)
 
-[简体中文](./i18n/README.zh.md) · [Install Bases Lock](https://community.obsidian.md/plugins/bases-lock) · [Watch the demo](./assets/1.gif)
+![Screen recording showing how to select Lock to hide the toolbar, then hover and select Locked to restore it.](./assets/1.gif)
+
+[简体中文](./i18n/README.zh.md) · [Install Bases Lock](https://community.obsidian.md/plugins/bases-lock)
 
 ## Install
 
